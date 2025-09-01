@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ArcadeVerse - 10 Classic Mini-Games in One PWA">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <title>ArcadeVerse</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">🎮</div>
+            <h1>ArcadeVerse</h1>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p>Loading your arcade...</p>
+        </div>
+    </div>
+
+                  <!-- Dynamic Background -->
+              <div id="dynamic-bg" class="dynamic-bg">
+                  <div class="starfield" id="starfield"></div>
+                  <div class="arcade-lights" id="arcade-lights">
+                      <div class="light-beam"></div>
+                      <div class="light-beam"></div>
+                      <div class="light-beam"></div>
+                      <div class="light-beam"></div>
+                  </div>
+              </div>
+              
+              <!-- Main App -->
+              <div id="app" class="app hidden">
+                  <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <button class="menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                                          <h1 class="logo">🎮 ArcadeVerse</h1>
+                          
+                          <div class="player-profile">
+                              <span class="player-avatar">🎮</span>
+                              <span class="player-nickname">Player</span>
+                          </div>
+                          
+                          <div class="header-controls">
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <span class="light-icon">☀️</span>
+                        <span class="dark-icon">🌙</span>
+                    </button>
+                    <button class="audio-toggle" aria-label="Toggle audio">
+                        <span class="audio-on">🔊</span>
+                        <span class="audio-off">🔇</span>
+                    </button>
+                    <button class="fullscreen-toggle" aria-label="Toggle fullscreen">
+                        <span class="fullscreen-enter">⛶</span>
+                        <span class="fullscreen-exit">⛶</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navigation" id="navigation">
+            <ul class="nav-list">
+                <li><a href="#home" class="nav-link active" data-page="home">🏠 Home</a></li>
+                <li><a href="#games" class="nav-link" data-page="games">🎮 Games</a></li>
+                <li><a href="#about" class="nav-link" data-page="about">ℹ️ About</a></li>
+                <li><a href="#settings" class="nav-link" data-page="settings">⚙️ Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <section id="home-page" class="page active">
+                <div class="hero-section">
+                    <h2>Welcome to ArcadeVerse</h2>
+                    <p>10 classic mini-games in one awesome PWA!</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateToPage('games')">
+                            Start Playing
+                        </button>
+                        <button class="btn btn-secondary" onclick="navigateToPage('about')">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="featured-games">
+                    <h3>Featured Games</h3>
+                    <div class="game-preview-grid">
+                        <div class="game-preview" data-game="snake">
+                            <div class="game-preview-icon">🐍</div>
+                            <h4>Snake</h4>
+                            <p>Classic snake game</p>
+                        </div>
+                        <div class="game-preview" data-game="flappy">
+                            <div class="game-preview-icon">🐦</div>
+                            <h4>Flappy Bird</h4>
+                            <p>Navigate through pipes</p>
+                        </div>
+                        <div class="game-preview" data-game="breakout">
+                            <div class="game-preview-icon">🧱</div>
+                            <h4>Breakout</h4>
+                            <p>Break all the blocks</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Games Page -->
+            <section id="games-page" class="page">
+                <div class="games-header">
+                    <h2>All Games</h2>
+                    <div class="games-controls">
+                        <input type="text" id="game-search" placeholder="Search games..." class="search-input">
+                        <select id="game-filter" class="filter-select">
+                            <option value="all">All Games</option>
+                            <option value="action">Action</option>
+                            <option value="puzzle">Puzzle</option>
+                            <option value="arcade">Arcade</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="games-grid" id="games-grid">
+                    <!-- Games will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- About Page -->
+            <section id="about-page" class="page">
+                <div class="about-content">
+                    <h2>About ArcadeVerse</h2>
+                    <p>ArcadeVerse is a Progressive Web App featuring 10 classic mini-games, built with pure HTML, CSS, and JavaScript.</p>
+                    
+                    <div class="features-list">
+                        <h3>Features</h3>
+                        <ul>
+                            <li>🎮 10 Classic Mini-Games</li>
+                            <li>📱 Fully Responsive Design</li>
+                            <li>🌙 Light/Dark Theme</li>
+                            <li>🔊 Background Music & SFX</li>
+                            <li>💾 Offline Support</li>
+                            <li>📱 Installable as PWA</li>
+                            <li>♿ Accessibility Features</li>
+                            <li>💾 Local Score Storage</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="games-list">
+                        <h3>Games Included</h3>
+                        <ul>
+                            <li>🐍 Snake - Classic snake game</li>
+                            <li>🐦 Flappy Bird - Navigate through pipes</li>
+                            <li>🖊️ Doodle Jump - Endless jumping adventure</li>
+                            <li>🧱 Breakout - Break all the blocks</li>
+                            <li>🔢 2048 - Slide and merge numbers</li>
+                            <li>🧠 Memory - Test your memory</li>
+                            <li>⭕ Tic-Tac-Toe - Classic strategy game</li>
+                            <li>🔨 Whack-a-Mole - Fast-paced action</li>
+                            <li>🏃 Runner - Endless runner</li>
+                            <li>🎯 Number Guess - Guess the number</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="settings-page" class="page">
+                <div class="settings-content">
+                    <h2>Settings</h2>
+                    
+                    <div class="settings-section">
+                        <h3>Audio</h3>
+                        <div class="setting-item">
+                            <label for="bgm-volume">Background Music Volume</label>
+                            <input type="range" id="bgm-volume" min="0" max="100" value="50">
+                            <span class="volume-value">50%</span>
+                        </div>
+                        <div class="setting-item">
+                            <label for="sfx-volume">Sound Effects Volume</label>
+                            <input type="range" id="sfx-volume" min="0" max="100" value="80">
+                            <span class="volume-value">80%</span>
+                        </div>
+                    </div>
+                    
+                                                  <div class="settings-section">
+                                  <h3>Player Profile</h3>
+                                  <div class="setting-item">
+                                      <label for="player-avatar">Avatar</label>
+                                      <div class="avatar-selector">
+                                          <div class="avatar-option selected" data-avatar="🎮">🎮</div>
+                                          <div class="avatar-option" data-avatar="👾">👾</div>
+                                          <div class="avatar-option" data-avatar="🕹️">🕹️</div>
+                                          <div class="avatar-option" data-avatar="🎯">🎯</div>
+                                          <div class="avatar-option" data-avatar="🚀">🚀</div>
+                                          <div class="avatar-option" data-avatar="⭐">⭐</div>
+                                      </div>
+                                  </div>
+                                  <div class="setting-item">
+                                      <label for="player-nickname">Nickname</label>
+                                      <input type="text" id="player-nickname" placeholder="Enter your nickname" maxlength="20">
+                                  </div>
+                              </div>
+                              
+                              <div class="settings-section">
+                                  <h3>Enhanced Experience</h3>
+                                  <div class="setting-item">
+                                      <label for="haptic-feedback">Haptic Feedback</label>
+                                      <input type="checkbox" id="haptic-feedback" checked>
+                                      <span class="setting-description">Vibrate on game actions (hits, jumps, etc.)</span>
+                                  </div>
+                                  <div class="setting-item">
+                                      <label for="dynamic-backgrounds">Dynamic Backgrounds</label>
+                                      <input type="checkbox" id="dynamic-backgrounds" checked>
+                                      <span class="setting-description">Animated backgrounds and effects</span>
+                                  </div>
+                                  <div class="setting-item">
+                                      <label for="motion-reduction">Reduce Motion</label>
+                                      <input type="checkbox" id="motion-reduction">
+                                      <span class="setting-description">Disable animations for accessibility</span>
+                                  </div>
+                              </div>
+                    
+                    <div class="settings-section">
+                        <h3>Data</h3>
+                        <div class="setting-item">
+                            <button class="btn btn-danger" id="clear-scores">Clear All Scores</button>
+                            <button class="btn btn-secondary" id="export-data">Export Data</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game Player -->
+            <section id="game-player" class="page game-player">
+                <div class="game-header">
+                    <button class="back-btn" onclick="exitGame()">← Back</button>
+                    <h2 id="game-title">Game Title</h2>
+                    <div class="game-stats">
+                        <span id="game-score">Score: 0</span>
+                        <span id="game-level">Level: 1</span>
+                    </div>
+                </div>
+                
+                <div class="game-container">
+                    <canvas id="game-canvas" width="800" height="600"></canvas>
+                    
+                    <div class="game-overlay" id="game-overlay">
+                        <div class="game-controls">
+                            <button class="game-btn" id="pause-btn">⏸️ Pause</button>
+                            <button class="game-btn" id="reset-btn">🔄 Reset</button>
+                            <button class="game-btn" id="fullscreen-btn">⛶ Fullscreen</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-instructions" id="game-instructions">
+                    <!-- Game instructions will be populated -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Container -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- Modal Container -->
+        <div id="modal-container" class="modal-container"></div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="bgm" loop>
+        <source src="assets/audio/background-music.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="sfx-click">
+        <source src="assets/audio/click.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="sfx-game-over">
+        <source src="assets/audio/game-over.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/games/index.js"></script>
+    <script src="js/games/snake.js"></script>
+    <script src="js/games/flappy.js"></script>
+    <script src="js/games/doodle.js"></script>
+    <script src="js/games/breakout.js"></script>
+    <script src="js/games/2048.js"></script>
+    <script src="js/games/memory.js"></script>
+    <script src="js/games/tictactoe.js"></script>
+    <script src="js/games/whackamole.js"></script>
+    <script src="js/games/runner.js"></script>
+    <script src="js/games/numberguess.js"></script>
+    <script src="js/service-worker.js"></script>
+</body>
+</html>

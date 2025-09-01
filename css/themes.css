@@ -1,0 +1,515 @@
+/* Theme Management */
+:root {
+    /* Light Theme (Default) */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    
+    --accent-color: #6366f1;
+    --accent-secondary: #8b5cf6;
+    --accent-hover: #4f46e5;
+    
+    --border-color: #e2e8f0;
+    --border-hover: #cbd5e1;
+    
+    --btn-primary-bg: #6366f1;
+    --btn-primary-color: #ffffff;
+    --btn-primary-hover: #4f46e5;
+    
+    --btn-secondary-bg: #f1f5f9;
+    --btn-secondary-color: #475569;
+    --btn-secondary-hover: #e2e8f0;
+    
+    --btn-danger-bg: #ef4444;
+    --btn-danger-color: #ffffff;
+    --btn-danger-hover: #dc2626;
+    
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #3b82f6;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    
+    --transition-speed: 0.2s;
+    --border-radius: 8px;
+    --border-radius-sm: 4px;
+    --border-radius-lg: 12px;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    
+    /* Z-index */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    --z-toast: 1080;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #1a1a1a;
+    --bg-tertiary: #2a2a2a;
+    
+    --text-primary: #ffffff;
+    --text-secondary: #e2e8f0;
+    --text-muted: #94a3b8;
+    
+    --accent-color: #8b5cf6;
+    --accent-secondary: #10b981;
+    --accent-hover: #7c3aed;
+    
+    --border-color: #374151;
+    --border-hover: #4b5563;
+    
+    --btn-primary-bg: #8b5cf6;
+    --btn-primary-color: #ffffff;
+    --btn-primary-hover: #7c3aed;
+    
+    --btn-secondary-bg: #374151;
+    --btn-secondary-color: #e2e8f0;
+    --btn-secondary-hover: #4b5563;
+    
+    --btn-danger-bg: #ef4444;
+    --btn-danger-color: #ffffff;
+    --btn-danger-hover: #dc2626;
+    
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #3b82f6;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+/* High Contrast Mode */
+[data-theme="high-contrast"] {
+    --bg-primary: #000000;
+    --bg-secondary: #1a1a1a;
+    --bg-tertiary: #333333;
+    
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-muted: #999999;
+    
+    --accent-color: #ffff00;
+    --accent-secondary: #00ffff;
+    --accent-hover: #ffff80;
+    
+    --border-color: #ffffff;
+    --border-hover: #ffff00;
+    
+    --btn-primary-bg: #ffff00;
+    --btn-primary-color: #000000;
+    --btn-primary-hover: #ffff80;
+    
+    --btn-secondary-bg: #ffffff;
+    --btn-secondary-color: #000000;
+    --btn-secondary-hover: #cccccc;
+    
+    --btn-danger-bg: #ff0000;
+    --btn-danger-color: #ffffff;
+    --btn-danger-hover: #cc0000;
+    
+    --success-color: #00ff00;
+    --error-color: #ff0000;
+    --warning-color: #ffff00;
+    --info-color: #00ffff;
+}
+
+/* Neo-Retro Theme */
+[data-theme="neo-retro"] {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #1a1a1a;
+    --bg-tertiary: #2a2a2a;
+    
+    --text-primary: #00ff00;
+    --text-secondary: #00cc00;
+    --text-muted: #008800;
+    
+    --accent-color: #ff00ff;
+    --accent-secondary: #00ffff;
+    --accent-hover: #cc00cc;
+    
+    --border-color: #00ff00;
+    --border-hover: #00cc00;
+    
+    --btn-primary-bg: #ff00ff;
+    --btn-primary-color: #000000;
+    --btn-primary-hover: #cc00cc;
+    
+    --btn-secondary-bg: #00ff00;
+    --btn-secondary-color: #000000;
+    --btn-secondary-hover: #00cc00;
+    
+    --btn-danger-bg: #ff0000;
+    --btn-danger-color: #ffffff;
+    --btn-danger-hover: #cc0000;
+    
+    --success-color: #00ff00;
+    --error-color: #ff0000;
+    --warning-color: #ffff00;
+    --info-color: #00ffff;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--bg-primary);
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.theme-toggle:hover {
+    border-color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+.theme-toggle .light-icon,
+.theme-toggle .dark-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2rem;
+    transition: all var(--transition-speed);
+}
+
+.theme-toggle .light-icon {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.theme-toggle .dark-icon {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(180deg);
+}
+
+[data-theme="dark"] .theme-toggle .light-icon {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-180deg);
+}
+
+[data-theme="dark"] .theme-toggle .dark-icon {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+/* Theme Transition */
+* {
+    transition: background-color var(--transition-speed), 
+                color var(--transition-speed), 
+                border-color var(--transition-speed),
+                box-shadow var(--transition-speed);
+}
+
+/* Accessibility Features */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+    
+    .theme-toggle:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000000;
+        --border-hover: #000000;
+    }
+    
+    [data-theme="dark"] {
+        --border-color: #ffffff;
+        --border-hover: #ffffff;
+    }
+    
+    .btn {
+        border-width: 3px;
+    }
+    
+    .game-card {
+        border-width: 3px;
+    }
+}
+
+/* Focus States */
+*:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+*:focus:not(:focus-visible) {
+    outline: none;
+}
+
+*:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Skip Link for Accessibility */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--accent-color);
+    color: var(--btn-primary-color);
+    padding: 8px;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    z-index: var(--z-tooltip);
+    transition: top var(--transition-speed);
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+
+/* Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Print Styles */
+@media print {
+    .header,
+    .navigation,
+    .game-overlay,
+    .game-controls,
+    .theme-toggle,
+    .audio-toggle,
+    .fullscreen-toggle {
+        display: none !important;
+    }
+    
+    .game-player {
+        padding: 0 !important;
+    }
+    
+    #game-canvas {
+        border: 1px solid #000 !important;
+        max-width: 100% !important;
+        max-height: none !important;
+    }
+    
+    * {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+    }
+}
+
+/* System Theme Detection */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --bg-primary: #0f172a;
+        --bg-secondary: #1e293b;
+        --bg-tertiary: #334155;
+        
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        
+        --border-color: #334155;
+        --border-hover: #475569;
+    }
+}
+
+/* Theme Persistence Animation */
+.theme-transition {
+    animation: themeChange 0.3s ease-in-out;
+}
+
+@keyframes themeChange {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Theme-specific Game Canvas Styles */
+[data-theme="dark"] #game-canvas {
+    background: var(--bg-primary);
+    border-color: var(--border-color);
+}
+
+[data-theme="neo-retro"] #game-canvas {
+    background: var(--bg-primary);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 20px var(--accent-color);
+}
+
+/* Theme-specific Button Hover Effects */
+[data-theme="neo-retro"] .btn:hover {
+    box-shadow: 0 0 15px var(--accent-color);
+    text-shadow: 0 0 5px var(--accent-color);
+}
+
+/* Theme-specific Card Hover Effects */
+[data-theme="neo-retro"] .game-card:hover {
+    box-shadow: 0 0 25px var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* Theme-specific Loading Animation */
+[data-theme="neo-retro"] .loading-progress {
+    background: linear-gradient(90deg, var(--accent-color), var(--accent-secondary));
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+/* Dynamic Backgrounds */
+.dynamic-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.starfield {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+}
+
+.star:nth-child(odd) {
+    animation-delay: 0s;
+}
+
+.star:nth-child(even) {
+    animation-delay: 1.5s;
+}
+
+.arcade-lights {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.light-beam {
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+    opacity: 0.3;
+    animation: lightSweep 8s infinite linear;
+}
+
+.light-beam:nth-child(1) {
+    top: 20%;
+    animation-delay: 0s;
+}
+
+.light-beam:nth-child(2) {
+    top: 40%;
+    animation-delay: 2s;
+}
+
+.light-beam:nth-child(3) {
+    top: 60%;
+    animation-delay: 4s;
+}
+
+.light-beam:nth-child(4) {
+    top: 80%;
+    animation-delay: 6s;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+@keyframes lightSweep {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100vw); }
+}
+
+/* Disable animations when reduced motion is preferred */
+@media (prefers-reduced-motion: reduce) {
+    .star,
+    .light-beam {
+        animation: none;
+    }
+    
+    .dynamic-bg {
+        display: none;
+    }
+}
+
+/* Disable animations when user setting is off */
+.no-motion .star,
+.no-motion .light-beam {
+    animation: none;
+}
+
+.no-motion .dynamic-bg {
+    display: none;
+}
